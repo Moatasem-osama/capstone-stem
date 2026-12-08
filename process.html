@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#154936">
+    <title>Build &amp; Test Walkthrough | Acoustic Enclosure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="process.css">
+</head>
+<body class="process-page">
+    <header class="process-header">
+        <div class="process-header-inner">
+            <a class="back-link" href="index.html">← Back to the study</a>
+            <p class="eyebrow">A project film · Method &amp; test plan</p>
+            <h1>From first model to a quieter workshop</h1>
+            <p class="process-intro">Follow the enclosure from its first drawing to the sound test. Play the walkthrough, pause it, or jump between chapters.</p>
+            <a class="process-model-link" href="prototype.html">Explore the interactive 3D prototype <span aria-hidden="true">→</span></a>
+        </div>
+    </header>
+
+    <main class="process-main">
+        <section class="film-section" aria-label="Video-style project walkthrough">
+            <div class="film-player">
+                <div class="film-screen" id="film-screen" data-scene="design" role="group" aria-label="Walkthrough scene: design the enclosure">
+                    <svg class="film-illustration" viewBox="0 0 720 360" aria-hidden="true">
+                        <defs>
+                            <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#71958a" stroke-opacity=".22" stroke-width="1"/>
+                            </pattern>
+                            <linearGradient id="plywood-fill" x1="0" x2="1" y1="0" y2="1">
+                                <stop offset="0" stop-color="#dfb46e"/>
+                                <stop offset="1" stop-color="#a86637"/>
+                            </linearGradient>
+                            <linearGradient id="screen-shade" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stop-color="#173d30"/>
+                                <stop offset="1" stop-color="#10291f"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="720" height="360" fill="#eaf0eb"/>
+                        <rect width="720" height="360" fill="url(#blueprint-grid)"/>
+                        <g class="svg-scene scene-design">
+                            <rect x="110" y="46" width="500" height="260" rx="18" fill="#f9faf7" stroke="#c7d4ca" stroke-width="3"/>
+                            <rect x="140" y="72" width="440" height="207" rx="8" fill="url(#screen-shade)"/>
+                            <path d="M280 122h160v108H280z" fill="none" stroke="#d4a83a" stroke-width="3" stroke-dasharray="8 6" class="drawing-line"/>
+                            <path d="M302 142h116v68H302z" fill="none" stroke="#92b9a5" stroke-width="2"/>
+                            <path d="M255 248h210" stroke="#d4a83a" stroke-width="2"/>
+                            <path d="M270 239v18m180-18v18" stroke="#d4a83a" stroke-width="2"/>
+                            <text x="360" y="268" text-anchor="middle" class="svg-label svg-light">275 mm</text>
+                            <path d="M520 114v113m-8-105h16m-16 97h16" stroke="#9fc4b0" stroke-width="2"/>
+                            <text x="537" y="175" class="svg-label svg-light">112.5</text>
+                            <path d="M80 320h560" stroke="#b3c1b6" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                        <g class="svg-scene scene-materials">
+                            <path d="M170 220l170-76 205 92-171 80z" fill="#9d633b" opacity=".8"/>
+                            <path d="M170 200l170-76 205 92-171 80z" fill="url(#plywood-fill)" stroke="#885531" stroke-width="3" class="material-sheet"/>
+                            <path d="M170 180l170-76 205 92-171 80z" fill="#e5c28a" stroke="#a97843" stroke-width="3" class="material-sheet material-sheet-two"/>
+                            <g class="fiber-cluster" fill="#6085a0">
+                                <circle cx="238" cy="127" r="13"/><circle cx="264" cy="137" r="9"/><circle cx="248" cy="153" r="8"/>
+                                <circle cx="486" cy="205" r="12"/><circle cx="512" cy="216" r="8"/><circle cx="498" cy="231" r="9"/>
+                            </g>
+                            <path d="M230 103l-12-27m30 18-3-31m28 39 7-26" stroke="#6085a0" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M540 260h76v26h-76z" rx="5" fill="#353a3a"/>
+                            <text x="360" y="330" text-anchor="middle" class="svg-label">RECYCLED PLYWOOD · DENIM FIBERS · RUBBER</text>
+                        </g>
+                        <g class="svg-scene scene-cut">
+                            <path d="M132 90h456v190H132z" fill="url(#plywood-fill)" stroke="#895533" stroke-width="4"/>
+                            <path d="M170 120h370v130H170z" fill="none" stroke="#f8e4bd" stroke-width="3" stroke-dasharray="12 8" class="cut-line"/>
+                            <path d="M130 105h460" stroke="#d4513b" stroke-width="5" stroke-dasharray="18 13" class="laser-beam"/>
+                            <circle cx="130" cy="105" r="10" fill="#d4513b" class="laser-head"/>
+                            <path d="M196 280l48 30m-20-30 48 30m-20-30 48 30" stroke="#6085a0" stroke-width="5" stroke-linecap="round"/>
+                            <text x="360" y="65" text-anchor="middle" class="svg-label">FIVE OUTER + FIVE INNER PANELS</text>
+                        </g>
+                        <g class="svg-scene scene-assembly">
+                            <path d="M190 82h340v204H190z" fill="none" stroke="#a86637" stroke-width="20" class="outer-shell"/>
+                            <path d="M230 119h260v136H230z" fill="none" stroke="#dfb46e" stroke-width="15" class="inner-shell"/>
+                            <path d="M207 101h305v168H207z" fill="none" stroke="#6085a0" stroke-width="4" stroke-dasharray="4 9"/>
+                            <path d="M122 187h58m-15-15 15 15-15 15M540 187h58m-15-15 15 15-15 15" fill="none" stroke="#1f6b4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="360" y="326" text-anchor="middle" class="svg-label">INNER LEAF · 12 mm GAP · OUTER LEAF</text>
+                        </g>
+                        <g class="svg-scene scene-denim">
+                            <path d="M188 83h344v205H188z" fill="none" stroke="#a86637" stroke-width="18"/>
+                            <path d="M225 120h270v130H225z" fill="none" stroke="#dfb46e" stroke-width="14"/>
+                            <path d="M207 103h306v165H207z" fill="none" stroke="#6085a0" stroke-width="6" stroke-dasharray="3 7"/>
+                            <g class="denim-fibers" fill="none" stroke="#6085a0" stroke-width="4" stroke-linecap="round">
+                                <path d="M210 130q20-18 40 0t40 0 40 0 40 0 40 0 40 0 40 0"/>
+                                <path d="M210 170q20 18 40 0t40 0 40 0 40 0 40 0 40 0 40 0"/>
+                                <path d="M210 215q20-18 40 0t40 0 40 0 40 0 40 0 40 0 40 0"/>
+                            </g>
+                            <text x="360" y="326" text-anchor="middle" class="svg-label">PACK THE SPACE EVENLY · DO NOT BLOCK THE AIR PATH</text>
+                        </g>
+                        <g class="svg-scene scene-baffles">
+                            <rect x="125" y="85" width="470" height="205" rx="14" fill="#f8faf7" stroke="#a86637" stroke-width="12"/>
+                            <path d="M240 91v74h72v-73m96 198v-72h72v72" fill="none" stroke="#6085a0" stroke-width="13" stroke-linejoin="round"/>
+                            <path d="M125 125h115v74h96v-42h72v102h96v-74h91" fill="none" stroke="#d4a83a" stroke-width="5" stroke-dasharray="12 10" class="baffle-path"/>
+                            <circle cx="132" cy="125" r="13" fill="#1f6b4f"/>
+                            <circle cx="588" cy="185" r="13" fill="#1f6b4f"/>
+                            <text x="360" y="60" text-anchor="middle" class="svg-label">TWO BAFFLE BOXES · 7 mm RADIUS PORTS</text>
+                        </g>
+                        <g class="svg-scene scene-test">
+                            <circle cx="126" cy="176" r="42" fill="#35413c"/>
+                            <circle cx="126" cy="176" r="22" fill="#76817c"/>
+                            <path d="M176 145q33 31 0 62m22-77q50 46 0 92" fill="none" stroke="#d4a83a" stroke-width="5" stroke-linecap="round" class="sound-rings"/>
+                            <rect x="266" y="133" width="177" height="86" rx="12" fill="#dfb46e" stroke="#a86637" stroke-width="7"/>
+                            <path d="M286 152h134v47H286z" fill="#6085a0" opacity=".5"/>
+                            <rect x="515" y="91" width="92" height="170" rx="12" fill="#35413c"/>
+                            <rect x="529" y="109" width="64" height="54" rx="5" fill="#b9dac4"/>
+                            <text x="561" y="144" text-anchor="middle" class="meter-readout">dB</text>
+                            <path d="M561 218v-29m-19 29h38" stroke="#d4a83a" stroke-width="5" stroke-linecap="round"/>
+                            <text x="126" y="250" text-anchor="middle" class="svg-label">SOURCE</text>
+                            <text x="354" y="244" text-anchor="middle" class="svg-label">DIY TUBE / PROTOTYPE</text>
+                            <text x="561" y="283" text-anchor="middle" class="svg-label">METER</text>
+                        </g>
+                        <g class="svg-scene scene-results">
+                            <path d="M146 265V94m0 171h430" fill="none" stroke="#84968b" stroke-width="3"/>
+                            <path d="M210 265V111h90v154" fill="#b9503e" class="result-bar result-bar-before"/>
+                            <path d="M385 265V184h90v81" fill="#1f6b4f" class="result-bar result-bar-after"/>
+                            <text x="255" y="96" text-anchor="middle" class="result-value">127 dB</text>
+                            <text x="430" y="168" text-anchor="middle" class="result-value">60 dB</text>
+                            <text x="255" y="295" text-anchor="middle" class="svg-label">BEFORE</text>
+                            <text x="430" y="295" text-anchor="middle" class="svg-label">AFTER</text>
+                            <text x="360" y="57" text-anchor="middle" class="svg-label">REPORTED AT 3150 Hz · TEST LIMITS MATTER</text>
+                        </g>
+                    </svg>
+                    <div class="film-screen-copy" aria-live="polite">
+                        <span class="scene-count" id="scene-count">SCENE 01 / 08</span>
+                        <span class="scene-kicker" id="scene-kicker">PLAN THE ENCLOSURE</span>
+                        <h2 id="scene-title">Start with the design</h2>
+                        <p id="scene-caption">The team began with a 3D design model to plan the double-leaf enclosure before cutting material.</p>
+                    </div>
+                </div>
+
+                <div class="film-controls">
+                    <div class="playback-buttons">
+                        <button class="film-control secondary-control" id="previous-scene" type="button" aria-label="Previous scene">←</button>
+                        <button class="film-control play-control" id="play-walkthrough" type="button" aria-pressed="false">Play walkthrough</button>
+                        <button class="film-control secondary-control" id="next-scene" type="button" aria-label="Next scene">→</button>
+                        <button class="film-control text-control" id="restart-walkthrough" type="button">Restart</button>
+                    </div>
+                    <div class="film-progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+                        <span class="film-progress-fill" id="film-progress-fill"></span>
+                    </div>
+                    <div class="time-row">
+                        <span id="scene-progress-label">Chapter 1 of 8</span>
+                        <span>About 1 minute</span>
+                    </div>
+                </div>
+
+                <nav class="chapter-strip" id="chapter-strip" aria-label="Walkthrough chapters"></nav>
+
+                <div class="scene-details" aria-live="polite">
+                    <div>
+                        <p class="eyebrow">What happens</p>
+                        <h3 id="scene-detail-title">Plan the double-leaf design</h3>
+                        <p id="scene-detail-copy">A 3D model was created in Blender to visualize the enclosure and guide the build.</p>
+                    </div>
+                    <div class="scene-notes">
+                        <p class="eyebrow" id="scene-note-label">Project detail</p>
+                        <ul id="scene-detail-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="method-caveat">
+            <strong>Reading the test plan accurately</strong>
+            <p>The poster prints the tested frequency range as “3000 dB to 15000 dB.” Decibels measure sound level, not frequency; this walkthrough interprets the range as 3000–15000 Hz (3–15 kHz), based on the surrounding test description. Confirm the original measurement log before using that range in a formal report.</p>
+        </aside>
+    </main>
+
+    <script src="process.js"></script>
+</body>
+</html>
