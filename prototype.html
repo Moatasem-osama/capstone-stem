@@ -31,7 +31,8 @@
                 <div class="model-toolbar">
                     <span class="model-hint">Drag to orbit · Scroll to zoom · Hover to inspect</span>
                     <div class="toolbar-actions">
-                        <button class="journey-button" id="play-sound-journey" type="button">Play sound journey</button>
+                        <button class="journey-button" id="play-sound-journey" type="button">Play mechanism animation</button>
+                        <button class="reset-button" id="restore-enclosure" type="button" hidden>Show full enclosure</button>
                         <button class="reset-button" id="reset-view" type="button">Reset view</button>
                     </div>
                 </div>
@@ -43,14 +44,14 @@
                     <div class="dimension-tooltip" id="dimension-tooltip" role="status" hidden></div>
                 </div>
                 <div class="sound-journey" aria-live="polite">
-                    <strong id="sound-stage-title">Sound path · Ready</strong>
-                    <p id="sound-stage-description">Play the animation to see sound reflect from the outer plywood, weaken through denim, and continue at lower amplitude through the inner shell.</p>
+                    <strong id="sound-stage-title">Mechanism · Ready</strong>
+                    <p id="sound-stage-description">Play the animation to open the front and roof in a cutaway view and follow machine noise outward through the inner plywood, denim layer, and outer shell.</p>
                 </div>
                 <div class="model-caption">
                     <span><i class="legend-swatch legend-plywood"></i>Plywood</span>
                     <span><i class="legend-swatch legend-denim"></i>Denim fiber</span>
                     <span><i class="legend-swatch legend-mat"></i>Rubber mat</span>
-                    <span>Model is dimensioned in millimetres; some small parts are enlarged for visibility.</span>
+                    <span>The front and roof remain open in cutaway view after playback; select Show full enclosure to restore them.</span>
                 </div>
             </div>
 
@@ -75,7 +76,7 @@
                     <button class="layer-toggle is-active" type="button" data-layer="inner" aria-pressed="true"><i class="layer-dot dot-inner"></i>Inner plywood</button>
                     <button class="layer-toggle is-active" type="button" data-layer="machine" aria-pressed="true"><i class="layer-dot dot-machine"></i>Machine + rubber mat</button>
                 </div>
-                <p class="model-note">The poster specifies a 12 mm denim-fiber layer and a 5 mm rubber mat. The sound animation is qualitative, not a measured acoustic simulation. The base is not dimensioned in the source, so no base panel is shown.</p>
+                <p class="model-note">The poster specifies a 12 mm denim-fiber layer and a 5 mm rubber mat. The mechanism animation is qualitative, not a measured acoustic simulation. The base is not dimensioned in the source, so no base panel is shown.</p>
             </aside>
         </section>
 
@@ -112,7 +113,7 @@
                         <p>Acoustic impedance describes how strongly a medium resists sound-driven motion. At a boundary between air and plywood, their impedances differ, so the sound energy is divided: some reflects and some enters the panel.</p>
                         <h4>How it works</h4>
                         <p>A larger impedance contrast generally creates stronger reflection. The transmitted part makes the panel vibrate; some energy may then pass through or be dissipated.</p>
-                        <p class="concept-connection"><strong>In this enclosure:</strong> the outer plywood is the first boundary the machine noise encounters.</p>
+                        <p class="concept-connection"><strong>In this enclosure:</strong> the inner plywood is the first barrier machine noise encounters. Sound that passes it crosses the denim-filled cavity before reaching the outer leaf.</p>
                         <div class="formula-box">
                             <span class="formula-label">Key formulas</span>
                             <p class="equation"><code>Z = ρc</code><code>r = (Z₂ − Z₁) / (Z₂ + Z₁)</code><code>R = |r|²</code></p>

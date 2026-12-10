@@ -8,6 +8,7 @@ const title = document.getElementById("detail-title");
 const description = document.getElementById("detail-description");
 const dimensions = document.getElementById("dimension-list");
 const resetButton = document.getElementById("reset-view");
+const restoreEnclosureButton = document.getElementById("restore-enclosure");
 const journeyButton = document.getElementById("play-sound-journey");
 const soundStageTitle = document.getElementById("sound-stage-title");
 const soundStageDescription = document.getElementById("sound-stage-description");
@@ -80,6 +81,8 @@ const layers = {
 Object.values(layers).forEach((layer) => scene.add(layer));
 
 const pickable = [];
+const animationCutawayPanels = [];
+let cutawayPanelVisibility = null;
 
 function createSoundWave(color) {
   const material = new THREE.MeshBasicMaterial({
@@ -87,10 +90,12 @@ function createSoundWave(color) {
     transparent: true,
     opacity: 0,
     depthWrite: false,
+    depthTest: false,
   });
   const wave = new THREE.Mesh(new THREE.TorusGeometry(24, 0.9, 8, 96), material);
   wave.position.y = 56;
   wave.visible = false;
+  wave.renderOrder = 10;
   scene.add(wave);
   return wave;
 }
@@ -99,6 +104,7 @@ const soundWaves = {
   incident: createSoundWave("#d4a83a"),
   reflected: createSoundWave("#d4a83a"),
   denim: createSoundWave("#4d91a2"),
+  outer: createSoundWave("#4d91a2"),
   transmitted: createSoundWave("#1f6b4f"),
 };
 let journeyStartedAt = null;
@@ -116,16 +122,31 @@ function addPanel(layer, material, size, position, label, panelDimensions, detai
 
 function addLayerPanels(layer, material, panelList, details) {
   panelList.forEach((panel) => {
-    addPanel(layer, material, panel.size, panel.position, panel.label, panel.dimensions, details);
+    const mesh = addPanel(layer, material, panel.size, panel.position, panel.label, panel.dimensions, details);
+    if (panel.cutaway) animationCutawayPanels.push(mesh);
   });
+}
+
+function setAnimationCutaway(enabled) {
+  if (enabled && cutawayPanelVisibility === null) {
+    cutawayPanelVisibility = animationCutawayPanels.map((panel) => panel.visible);
+    animationCutawayPanels.forEach((panel) => {
+      panel.visible = false;
+    });
+  } else if (!enabled && cutawayPanelVisibility !== null) {
+    animationCutawayPanels.forEach((panel, index) => {
+      panel.visible = cutawayPanelVisibility[index];
+    });
+    cutawayPanelVisibility = null;
+  }
 }
 
 addLayerPanels(
   layers.outer,
   materials.outer,
   [
-    { size: [275, 2, 137.5], position: [0, 111.5, 0], label: "Outer roof", dimensions: "275 × 137.5 × 2 mm" },
-    { size: [275, 112.5, 2], position: [0, 56.25, 67.75], label: "Outer long wall", dimensions: "275 × 112.5 × 2 mm" },
+    { size: [275, 2, 137.5], position: [0, 111.5, 0], label: "Outer roof", dimensions: "275 × 137.5 × 2 mm", cutaway: true },
+    { size: [275, 112.5, 2], position: [0, 56.25, 67.75], label: "Outer long wall", dimensions: "275 × 112.5 × 2 mm", cutaway: true },
     { size: [275, 112.5, 2], position: [0, 56.25, -67.75], label: "Outer long wall", dimensions: "275 × 112.5 × 2 mm" },
     { size: [2, 112.5, 137.5], position: [136.5, 56.25, 0], label: "Outer short wall", dimensions: "137.5 × 112.5 × 2 mm" },
     { size: [2, 112.5, 137.5], position: [-136.5, 56.25, 0], label: "Outer short wall", dimensions: "137.5 × 112.5 × 2 mm" },
@@ -139,9 +160,9 @@ addLayerPanels(
   [
     { size: [12, 87.5, 112.5], position: [131, 56.25, 0], label: "Denim side layer", dimensions: "12 mm insulation gap" },
     { size: [12, 87.5, 112.5], position: [-131, 56.25, 0], label: "Denim side layer", dimensions: "12 mm insulation gap" },
-    { size: [250, 87.5, 12], position: [0, 56.25, 60.25], label: "Denim front layer", dimensions: "12 mm insulation gap" },
+    { size: [250, 87.5, 12], position: [0, 56.25, 60.25], label: "Denim front layer", dimensions: "12 mm insulation gap", cutaway: true },
     { size: [250, 87.5, 12], position: [0, 56.25, -60.25], label: "Denim back layer", dimensions: "12 mm insulation gap" },
-    { size: [250, 12, 112.5], position: [0, 105.5, 0], label: "Denim roof layer", dimensions: "12 mm insulation gap" },
+    { size: [250, 12, 112.5], position: [0, 105.5, 0], label: "Denim roof layer", dimensions: "12 mm insulation gap", cutaway: true },
   ],
   "The space between the plywood leaves is packed with 12 mm denim fiber, as specified in the poster.",
 );
@@ -150,8 +171,8 @@ addLayerPanels(
   layers.inner,
   materials.inner,
   [
-    { size: [250, 6, 112.5], position: [0, 97, 0], label: "Inner roof", dimensions: "250 × 112.5 × 6 mm" },
-    { size: [250, 87.5, 6], position: [0, 56.25, 53.25], label: "Inner long wall", dimensions: "250 × 87.5 × 6 mm" },
+    { size: [250, 6, 112.5], position: [0, 97, 0], label: "Inner roof", dimensions: "250 × 112.5 × 6 mm", cutaway: true },
+    { size: [250, 87.5, 6], position: [0, 56.25, 53.25], label: "Inner long wall", dimensions: "250 × 87.5 × 6 mm", cutaway: true },
     { size: [250, 87.5, 6], position: [0, 56.25, -53.25], label: "Inner long wall", dimensions: "250 × 87.5 × 6 mm" },
     { size: [6, 87.5, 112.5], position: [122, 56.25, 0], label: "Inner short wall", dimensions: "112.5 × 87.5 × 6 mm" },
     { size: [6, 87.5, 112.5], position: [-122, 56.25, 0], label: "Inner short wall", dimensions: "112.5 × 87.5 × 6 mm" },
@@ -306,8 +327,21 @@ resetButton.addEventListener("click", () => {
 });
 
 journeyButton.addEventListener("click", () => {
+  setAnimationCutaway(true);
+  restoreEnclosureButton.hidden = true;
   journeyStartedAt = performance.now() / 1000;
-  journeyButton.textContent = "Replay sound journey";
+  journeyButton.textContent = "Replay mechanism animation";
+});
+
+restoreEnclosureButton.addEventListener("click", () => {
+  setAnimationCutaway(false);
+  restoreEnclosureButton.hidden = true;
+  Object.values(soundWaves).forEach((wave) => {
+    wave.visible = false;
+  });
+  soundStageTitle.textContent = "Mechanism · Ready";
+  soundStageDescription.textContent = "Play the animation to open the front and roof in a cutaway view and follow machine noise outward through the inner plywood, denim layer, and outer shell.";
+  journeyButton.textContent = "Play mechanism animation";
 });
 
 function updateSoundJourney(now) {
@@ -321,27 +355,32 @@ function updateSoundJourney(now) {
     wave.material.opacity = opacity * (1 - progress);
   };
 
-  animateWave(soundWaves.incident, 0, 1.55, 112, 69, 0.95);
-  animateWave(soundWaves.reflected, 1.45, 3.1, 69, 105, 0.8);
-  animateWave(soundWaves.denim, 1.45, 3.05, 68, 56.5, 0.75);
-  animateWave(soundWaves.transmitted, 3, 4.8, 56, 35, 0.4);
+  animateWave(soundWaves.incident, 0, 1.6, 18, 52, 0.95);
+  animateWave(soundWaves.reflected, 1.45, 3.4, 52, 25, 0.7);
+  animateWave(soundWaves.denim, 1.5, 3.6, 53, 64, 0.55);
+  animateWave(soundWaves.outer, 3.45, 4.9, 64, 70, 0.38);
+  animateWave(soundWaves.transmitted, 4.8, 6.5, 70, 104, 0.2);
 
-  if (elapsed < 1.55) {
-    soundStageTitle.textContent = "1 · Reflection at the outer plywood";
-    soundStageDescription.textContent = "The incoming sound pulse reaches the outer leaf. The change in acoustic impedance reflects part of its energy.";
-  } else if (elapsed < 3.05) {
-    soundStageTitle.textContent = "2 · Absorption in the denim layer";
-    soundStageDescription.textContent = "The transmitted pulse crosses the fiber-filled gap. Vibration and friction in the porous denim dissipate part of the sound energy.";
-  } else if (elapsed < 4.8) {
-    soundStageTitle.textContent = "3 · Reduced transmission through the inner leaf";
-    soundStageDescription.textContent = "A weaker pulse reaches the inner plywood and continues into the enclosure. The animation illustrates attenuation, not a measured sound level.";
+  if (elapsed < 1.6) {
+    soundStageTitle.textContent = "1 · Noise from the machine reaches the inner shell";
+    soundStageDescription.textContent = "The machine is inside the enclosure, so sound travels outward and first meets the inner plywood leaf.";
+  } else if (elapsed < 3.6) {
+    soundStageTitle.textContent = "2 · Reflection and absorption";
+    soundStageDescription.textContent = "The inner plywood reflects some sound. The remaining vibration crosses the 12 mm denim layer, where friction in the fibers dissipates part of its energy.";
+  } else if (elapsed < 4.9) {
+    soundStageTitle.textContent = "3 · The outer plywood adds another barrier";
+    soundStageDescription.textContent = "A weaker pulse reaches the outer leaf; some energy is reflected while the rest continues outward.";
+  } else if (elapsed < 6.5) {
+    soundStageTitle.textContent = "4 · Less sound is transmitted outside";
+    soundStageDescription.textContent = "The small, fading pulse outside illustrates reduced sound transmission through the layered enclosure.";
   } else {
     journeyStartedAt = null;
+    restoreEnclosureButton.hidden = false;
     Object.values(soundWaves).forEach((wave) => {
       wave.visible = false;
     });
-    soundStageTitle.textContent = "Sound path · Complete";
-    soundStageDescription.textContent = "Reflection and absorption reduce the sound energy transmitted through the layered enclosure. Replay to follow the path again.";
+    soundStageTitle.textContent = "Mechanism animation · Complete";
+    soundStageDescription.textContent = "The cutaway stays open so you can inspect the model. Select Show full enclosure to restore it, or replay the animation to follow the path again. This is a qualitative illustration, not a measured result.";
   }
 }
 
