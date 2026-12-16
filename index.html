@@ -3,148 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Industrial Noise in Egypt</title>
+    <meta name="theme-color" content="#17364b">
+    <meta name="description" content="Explore Denimut, an interactive acoustic enclosure concept for reducing industrial noise while allowing ventilation.">
+    <title>Denimut | A quieter workshop</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="prototype.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+            }
+        }
+    </script>
 </head>
 <body>
-    <header class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">Egypt · Environmental Health · Industrial Noise</p>
-            <h1>Noise Pollution in Industrial Communities</h1>
-            <p class="hero-subtitle">A study of continuous noise exposure, hearing damage, and hypertension in residential and industrial areas.</p>
-            <a class="prototype-link" href="prototype.html">Explore the 3D acoustic enclosure</a>
-            <a class="prototype-link" href="process.html">Watch the build &amp; test walkthrough</a>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Denimut home">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>DENIMUT</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#prototype" aria-current="page">Prototype</a>
+            <a href="prototype.html#principles">Acoustic principles</a>
+            <a href="process.html">Methods &amp; test plan</a>
+            <a href="recommendations.html">Recommendations</a>
+        </nav>
     </header>
 
-    <main>
-        <div class="summary-grid">
-            <article class="stat-card">
-                <strong>96.2%</strong>
-                <span>Arid areas in Egypt</span>
-            </article>
-            <article class="stat-card">
-                <strong>3.8%</strong>
-                <span>Agriculture in Egypt</span>
-            </article>
+    <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+            <p class="eyebrow">A practical idea for a quieter workshop</p>
+            <h1 id="hero-heading">Industrial noise shouldn’t stop at the workshop door.</h1>
+            <p class="hero-subtitle">Stone-cutting equipment can create persistent noise for workers and nearby homes. Denimut explores a layered enclosure that reduces sound while keeping air moving.</p>
+            <a class="prototype-link" href="#prototype">Explore the prototype <span aria-hidden="true">→</span></a>
         </div>
+    </section>
 
-        <section>
-            <div class="intro-card">
-                <p>Making some industrial facilities to be built within residential communities due to huge population growth. This exposes residents to severe hearing and mental damage due to sound pollution, which refers to excessive man-made sound exceeding 65 to 85 dB.</p>
-            </div>
-        </section>
-
-        <section>
-            <div class="section-heading"><h2>Worker Noise Study</h2></div>
-            <ul class="findings-list">
-                <li>683 workers were selected to measure the continuous noise levels = 70 to 100 dB</li>
-                <li>47.1% of workers stated that they were highly annoyed</li>
-                <li>5.8% showed hearing damage</li>
-                <li>Several streets recorded noise levels near 100 dB</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-heading"><h2>Shaq Elthoaban: 10 Monitoring Stations</h2></div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Area</th>
-                            <th>Average sound level</th>
-                            <th>Exceeding by</th>
-                            <th>Permitted dB</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1 to 5: industrial areas</td>
-                            <td>80 dB, some stations exceeding 88 dB</td>
-                            <td>10 dB</td>
-                            <td>70 dB</td>
-                        </tr>
-                        <tr>
-                            <td>6 to 10: residential areas</td>
-                            <td>75.6 dB</td>
-                            <td>20.6 dB</td>
-                            <td>55 dB</td>
-                        </tr>
-                        <tr>
-                            <td>Industrial station number 1</td>
-                            <td>88 dB</td>
-                            <td>18 dB</td>
-                            <td>70 dB</td>
-                        </tr>
-                        <tr>
-                            <td>Residential station number 10</td>
-                            <td>Average exceeding 88 dB</td>
-                            <td>38 dB</td>
-                            <td>50 dB</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section>
-            <div class="source-card">
-                <h2>The main source of the sound was from</h2>
-                <ul>
-                    <li>The granite and marble cutter machines</li>
-                    <li>They produced sound levels that exceed 96 dB</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <div class="section-heading"><h2>Hilwan Industrial Area Workers</h2></div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Total</th>
-                            <th>Control Group</th>
-                            <th>Exposed Group</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>378 male workers</td>
-                            <td>161 workers</td>
-                            <td>217 workers</td>
-                        </tr>
-                        <tr>
-                            <td>—</td>
-                            <td>Exposed to sound level below 85 dB</td>
-                            <td>Exposed to sound level more than 85 dB</td>
-                        </tr>
-                        <tr>
-                            <td>After 5 years of noise exposure</td>
-                            <td>16.8% (27 from 161) in the controlled group developed hypertension</td>
-                            <td>33.2% (72 from 217) of the exposed group developed hypertension</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section class="conclusion">
-            <p>This showed 2.464 times the odds for developing hypertension in the exposed group.</p>
-            <p>This was due to the stress that the workers were exposed to because of noise exposure. In addition, 77.4% of the exposed group had noise-induced hearing loss from the noise exposure.</p>
-        </section>
-        <section>
+    <main>
+        <section class="home-prototype-section" id="prototype" aria-labelledby="home-prototype-heading">
             <div class="section-heading">
-                <h2>Topics related to the problem</h2>
+                <h2 id="home-prototype-heading">Meet the Denimut prototype</h2>
             </div>
-             <div class="source-card">
-                <h2>Time-weighting average noise level</h2>
-                <ul>
-                    <li>The granite and marble cutter machines</li>
-                    <li>They produced sound levels that exceed 96 dB</li>
-                </ul>
+            <p class="home-prototype-intro">Rotate the model and inspect its layers. Two baffle boxes sit together on one side, stacked vertically, to create an indirect ventilation route.</p>
+            <div class="prototype-layout" aria-label="Interactive acoustic enclosure model">
+                <div class="model-card">
+                    <div class="model-toolbar">
+                        <span class="model-hint">Drag to orbit · Scroll to zoom · Hover to inspect</span>
+                        <div class="toolbar-actions">
+                            <button class="journey-button" id="play-sound-journey" type="button">Play sound journey</button>
+                            <button class="reset-button" id="restore-enclosure" type="button" hidden>Show full enclosure</button>
+                            <button class="reset-button" id="reset-view" type="button">Reset view</button>
+                        </div>
+                    </div>
+                    <div class="model-viewport home-model-viewport" id="model-viewport">
+                        <div class="model-loading" id="model-loading" role="status">Loading 3D model…</div>
+                        <div class="model-error" id="model-error" role="alert" hidden>
+                            The 3D model could not be loaded. Check your internet connection and open this page through a local web server.
+                        </div>
+                        <div class="dimension-tooltip" id="dimension-tooltip" role="status" hidden></div>
+                    </div>
+                    <div class="sound-journey" aria-live="polite">
+                        <strong id="sound-stage-title">Mechanism · Ready</strong>
+                        <p id="sound-stage-description">Play the animation to follow sound through the enclosure. The illustration explains the mechanism, not a measured result.</p>
+                    </div>
+                    <div class="model-caption">
+                        <span><i class="legend-swatch legend-plywood"></i>Wood shell</span>
+                        <span><i class="legend-swatch legend-denim"></i>Denim fiber</span>
+                        <span><i class="legend-swatch legend-mat"></i>Isolation mat</span>
+                        <span><i class="legend-swatch legend-ventilation"></i>Airflow path</span>
+                    </div>
+                </div>
+                <aside class="model-details">
+                    <div class="detail-heading">
+                        <p class="eyebrow">Explore the build</p>
+                        <h2 id="detail-title">Layered enclosure</h2>
+                    </div>
+                    <p id="detail-description" class="detail-description">Explore the outer shell, denim-filled cavity, inner shell, vibration mat, and ventilation baffles.</p>
+                    <div class="dimension-block">
+                        <h3>Model components</h3>
+                        <ul id="dimension-list" class="dimension-list">
+                            <li><span>Outer barrier</span><strong>Wood shell</strong></li>
+                            <li><span>Absorbing layer</span><strong>Reused denim</strong></li>
+                            <li><span>Air exchange</span><strong>Two baffles</strong></li>
+                        </ul>
+                    </div>
+                    <div class="layer-controls">
+                        <h3>Show / hide layers</h3>
+                        <button class="layer-toggle is-active" type="button" data-layer="outer" aria-pressed="true"><i class="layer-dot dot-outer"></i>Outer shell</button>
+                        <button class="layer-toggle is-active" type="button" data-layer="denim" aria-pressed="true"><i class="layer-dot dot-denim"></i>Denim layer</button>
+                        <button class="layer-toggle is-active" type="button" data-layer="inner" aria-pressed="true"><i class="layer-dot dot-inner"></i>Inner shell</button>
+                        <button class="layer-toggle is-active" type="button" data-layer="machine" aria-pressed="true"><i class="layer-dot dot-machine"></i>Machine + isolation mat</button>
+                        <button class="layer-toggle is-active" type="button" data-layer="ventilation" aria-pressed="true"><i class="layer-dot dot-ventilation"></i>Stacked baffles + airflow</button>
+                    </div>
+                    <p class="model-note">The model is illustrative. Test the ventilation path and acoustic performance in the finished build.</p>
+                    <a class="home-prototype-link" href="prototype.html#principles">Explore all four acoustic principles <span aria-hidden="true">→</span></a>
+                </aside>
+            </div>
+            <div class="result-card" aria-label="Reported sound level reduction">
+                <strong>52 ± 0.5 dB</strong>
+                <p>Reported reduction, from 120 dB to 68 dB. This project result describes the reported test and is not a guarantee for every installation.</p>
             </div>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span>DENIMUT</span></a>
+        <a href="recommendations.html">See the recommendations <span aria-hidden="true">→</span></a>
+    </footer>
+
+    <script type="module">
+        import("./prototype.js").catch((error) => {
+            document.getElementById("model-loading").hidden = true;
+            document.getElementById("model-error").hidden = false;
+            console.error("The 3D acoustic enclosure failed to initialize.", error);
+        });
+    </script>
 </body>
 </html>

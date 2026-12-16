@@ -14,7 +14,7 @@ const soundStageTitle = document.getElementById("sound-stage-title");
 const soundStageDescription = document.getElementById("sound-stage-description");
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color("#f5f7f3");
+scene.background = new THREE.Color("#fbf9f4");
 
 const camera = new THREE.PerspectiveCamera(38, 1, 1, 2000);
 const initialCameraPosition = new THREE.Vector3(340, 330, 390);
@@ -70,6 +70,7 @@ const materials = {
   machine: new THREE.MeshStandardMaterial({ color: "#76817c", roughness: 0.62 }),
   machineDark: new THREE.MeshStandardMaterial({ color: "#35413c", roughness: 0.72 }),
   metal: new THREE.MeshStandardMaterial({ color: "#b6c0bb", metalness: 0.55, roughness: 0.35 }),
+  airflow: new THREE.MeshBasicMaterial({ color: "#d4a83a" }),
 };
 
 const layers = {
@@ -77,11 +78,13 @@ const layers = {
   denim: new THREE.Group(),
   inner: new THREE.Group(),
   machine: new THREE.Group(),
+  ventilation: new THREE.Group(),
 };
 Object.values(layers).forEach((layer) => scene.add(layer));
 
 const pickable = [];
 const animationCutawayPanels = [];
+const airflowPaths = [];
 let cutawayPanelVisibility = null;
 
 function createSoundWave(color) {
@@ -105,7 +108,7 @@ const soundWaves = {
   reflected: createSoundWave("#d4a83a"),
   denim: createSoundWave("#4d91a2"),
   outer: createSoundWave("#4d91a2"),
-  transmitted: createSoundWave("#1f6b4f"),
+  transmitted: createSoundWave("#1c4058"),
 };
 let journeyStartedAt = null;
 
@@ -151,7 +154,7 @@ addLayerPanels(
     { size: [2, 112.5, 137.5], position: [136.5, 56.25, 0], label: "Outer short wall", dimensions: "137.5 × 112.5 × 2 mm" },
     { size: [2, 112.5, 137.5], position: [-136.5, 56.25, 0], label: "Outer short wall", dimensions: "137.5 × 112.5 × 2 mm" },
   ],
-  "Five 2 mm plywood panels form the outer shell. The base is not dimensioned in the poster.",
+  "The outer wood shell forms the main barrier around the machine.",
 );
 
 addLayerPanels(
@@ -164,7 +167,7 @@ addLayerPanels(
     { size: [250, 87.5, 12], position: [0, 56.25, -60.25], label: "Denim back layer", dimensions: "12 mm insulation gap" },
     { size: [250, 12, 112.5], position: [0, 105.5, 0], label: "Denim roof layer", dimensions: "12 mm insulation gap", cutaway: true },
   ],
-  "The space between the plywood leaves is packed with 12 mm denim fiber, as specified in the poster.",
+  "The denim-fiber layer sits in the cavity between the solid enclosure leaves.",
 );
 
 addLayerPanels(
@@ -177,8 +180,72 @@ addLayerPanels(
     { size: [6, 87.5, 112.5], position: [122, 56.25, 0], label: "Inner short wall", dimensions: "112.5 × 87.5 × 6 mm" },
     { size: [6, 87.5, 112.5], position: [-122, 56.25, 0], label: "Inner short wall", dimensions: "112.5 × 87.5 × 6 mm" },
   ],
-  "Five 6 mm plywood panels form the inner shell.",
+  "The inner shell is the first solid wall around the machine.",
 );
+
+function addBaffleBox(centerX, centerY, centerZ, label) {
+  const frameDetails = `${label}: an illustrative ventilation enclosure attached to the outer side wall.`;
+  const baffleDetails = `${label}: staggered denim-lined baffles create an indirect airflow path.`;
+
+  [
+    { size: [50, 2, 30], position: [centerX, centerY + 14, centerZ], label: `${label} top panel`, dimensions: "50 × 30 × 2 mm" },
+    { size: [50, 2, 30], position: [centerX, centerY - 14, centerZ], label: `${label} bottom panel`, dimensions: "50 × 30 × 2 mm" },
+    { size: [2, 28, 30], position: [centerX - 24, centerY, centerZ], label: `${label} side panel`, dimensions: "30 × 30 × 2 mm" },
+    { size: [2, 28, 30], position: [centerX + 24, centerY, centerZ], label: `${label} side panel`, dimensions: "30 × 30 × 2 mm" },
+  ].forEach((panel) => {
+    addPanel(layers.ventilation, materials.outer, panel.size, panel.position, panel.label, panel.dimensions, frameDetails);
+  });
+
+  [-9, 0, 9].forEach((offset, index) => {
+    const baffleY = index % 2 === 0 ? centerY + 5 : centerY - 5;
+    addPanel(
+      layers.ventilation,
+      materials.denim,
+      [46, 18, 2],
+      [centerX, baffleY, centerZ + offset],
+      `${label} denim baffle ${index + 1}`,
+      "Illustrative internal baffle",
+      baffleDetails,
+    );
+  });
+
+  [-16, 16].forEach((offset, index) => {
+    const portZ = centerZ + offset;
+    const port = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 8, 24, 1, true), materials.machineDark);
+    port.rotation.x = Math.PI / 2;
+    port.position.set(centerX, centerY, portZ);
+    port.castShadow = true;
+    port.userData = {
+      label: `${label} ${index === 0 ? "inlet" : "outlet"} port`,
+      panelDimensions: "7 mm radius",
+      details: `${label} ${index === 0 ? "inlet" : "outlet"} port for airflow.`,
+    };
+    layers.ventilation.add(port);
+    pickable.push(port);
+
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(8, 1.4, 8, 24), materials.metal);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.set(centerX, centerY, portZ + (index === 0 ? -4 : 4));
+    layers.ventilation.add(rim);
+  });
+
+  const route = [
+    new THREE.Vector3(centerX, centerY, centerZ - 14),
+    new THREE.Vector3(centerX, centerY + 7, centerZ - 8),
+    new THREE.Vector3(centerX, centerY + 7, centerZ - 2),
+    new THREE.Vector3(centerX, centerY - 7, centerZ + 4),
+    new THREE.Vector3(centerX, centerY - 7, centerZ + 10),
+    new THREE.Vector3(centerX, centerY, centerZ + 14),
+  ];
+  [-0.35, 0.15, 0.65].forEach((offset) => {
+    const particle = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 12), materials.airflow);
+    layers.ventilation.add(particle);
+    airflowPaths.push({ particle, route, offset });
+  });
+}
+
+addBaffleBox(162, 85, 0, "Upper baffle box");
+addBaffleBox(162, 39, 0, "Lower baffle box");
 
 const mat = addPanel(
   layers.machine,
@@ -186,8 +253,8 @@ const mat = addPanel(
   [190, 5, 90],
   [0, 17.5, 0],
   "Rubber mat",
-  "5 mm thick",
-  "The poster specifies a 5 mm rubber mat beneath the machine.",
+  "Machine isolation",
+  "A rubber mat beneath the machine helps limit vibration transfer to the enclosure.",
 );
 
 const machineBase = addPanel(
@@ -196,8 +263,8 @@ const machineBase = addPanel(
   [138, 40, 62],
   [0, 41, 0],
   "Illustrative machine",
-  "Size not specified",
-  "Illustrative granite or marble cutter machine. Its dimensions are not specified in the poster.",
+  "Illustrative model",
+  "An illustrative stone-cutting machine is shown inside the enclosure.",
 );
 machineBase.castShadow = true;
 mat.receiveShadow = true;
@@ -207,8 +274,8 @@ machineTop.position.set(0, 67, 0);
 machineTop.castShadow = true;
 machineTop.userData = {
   label: "Illustrative machine top",
-  panelDimensions: "Size not specified",
-  details: "Illustrative machine detail; the machine dimensions are not specified in the poster.",
+  panelDimensions: "Illustrative model",
+  details: "An illustrative detail of the machine inside the enclosure.",
 };
 layers.machine.add(machineTop);
 pickable.push(machineTop);
@@ -222,19 +289,19 @@ blade.position.set(0, 68, 32);
 blade.castShadow = true;
 blade.userData = {
   label: "Illustrative cutter detail",
-  panelDimensions: "Size not specified",
-  details: "Illustrative detail only; machine geometry is not dimensioned in the poster.",
+  panelDimensions: "Illustrative model",
+  details: "An illustrative cutter detail inside the enclosure.",
 };
 layers.machine.add(blade);
 pickable.push(blade);
 
 const defaultDetails = {
-  title: "Outer plywood shell",
-  description: "Five 2 mm plywood panels form the outer enclosure. Hover over any model component to inspect its panel dimensions.",
+  title: "Layered enclosure",
+  description: "Hover over any model component to learn how it contributes to the enclosure.",
   dimensions: [
-    ["Roof", "275 × 137.5 × 2 mm"],
-    ["Long walls (×2)", "275 × 112.5 × 2 mm"],
-    ["Short walls (×2)", "137.5 × 112.5 × 2 mm"],
+    ["Outer barrier", "Wood shell"],
+    ["Absorbing layer", "Denim fiber"],
+    ["Air exchange", "Stacked baffles"],
   ],
 };
 
@@ -245,8 +312,8 @@ function showDetails(component) {
   const row = document.createElement("li");
   const label = document.createElement("span");
   const value = document.createElement("strong");
-  label.textContent = component.label;
-  value.textContent = component.panelDimensions;
+  label.textContent = "Component";
+  value.textContent = component.label;
   row.append(label, value);
   dimensions.appendChild(row);
 }
@@ -294,7 +361,7 @@ function onPointerMove(event) {
     const y = Math.max(event.clientY - rect.top - 14, 8);
     tooltip.style.left = `${Math.max(8, x)}px`;
     tooltip.style.top = `${Math.min(y, rect.height - 70)}px`;
-    tooltip.textContent = `${hovered.userData.label}: ${hovered.userData.panelDimensions}`;
+    tooltip.textContent = hovered.userData.label;
   }
 }
 
@@ -340,8 +407,8 @@ restoreEnclosureButton.addEventListener("click", () => {
     wave.visible = false;
   });
   soundStageTitle.textContent = "Mechanism · Ready";
-  soundStageDescription.textContent = "Play the animation to open the front and roof in a cutaway view and follow machine noise outward through the inner plywood, denim layer, and outer shell.";
-  journeyButton.textContent = "Play mechanism animation";
+  soundStageDescription.textContent = "Play the animation to open a cutaway view and follow sound through the enclosure layers.";
+  journeyButton.textContent = "Play sound journey";
 });
 
 function updateSoundJourney(now) {
@@ -366,7 +433,7 @@ function updateSoundJourney(now) {
     soundStageDescription.textContent = "The machine is inside the enclosure, so sound travels outward and first meets the inner plywood leaf.";
   } else if (elapsed < 3.6) {
     soundStageTitle.textContent = "2 · Reflection and absorption";
-    soundStageDescription.textContent = "The inner plywood reflects some sound. The remaining vibration crosses the 12 mm denim layer, where friction in the fibers dissipates part of its energy.";
+    soundStageDescription.textContent = "The inner shell reflects some sound. Energy that enters the denim layer is reduced as motion within the fibers is damped.";
   } else if (elapsed < 4.9) {
     soundStageTitle.textContent = "3 · The outer plywood adds another barrier";
     soundStageDescription.textContent = "A weaker pulse reaches the outer leaf; some energy is reflected while the rest continues outward.";
@@ -384,6 +451,15 @@ function updateSoundJourney(now) {
   }
 }
 
+function updateAirflow(now) {
+  airflowPaths.forEach(({ particle, route, offset }) => {
+    const progress = (now * 0.22 + offset + 1) % 1;
+    const segmentPosition = progress * (route.length - 1);
+    const segment = Math.floor(segmentPosition);
+    particle.position.lerpVectors(route[segment], route[Math.min(segment + 1, route.length - 1)], segmentPosition - segment);
+  });
+}
+
 function resize() {
   const { width, height } = viewport.getBoundingClientRect();
   if (!width || !height) return;
@@ -399,7 +475,9 @@ loading.hidden = true;
 
 function animate() {
   controls.update();
-  updateSoundJourney(performance.now() / 1000);
+  const now = performance.now() / 1000;
+  updateSoundJourney(now);
+  updateAirflow(now);
   renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }

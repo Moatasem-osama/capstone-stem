@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#154936">
-    <title>3D Acoustic Enclosure Prototype</title>
+    <meta name="theme-color" content="#17364b">
+    <meta name="description" content="Explore the Denimut enclosure and four acoustic principles in an interactive 3D model.">
+    <title>Acoustic Principles &amp; Prototype | Denimut</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="prototype.css">
     <script type="importmap">
@@ -17,12 +18,22 @@
     </script>
 </head>
 <body class="prototype-page">
+    <div class="site-header">
+        <a class="brand" href="index.html" aria-label="Denimut home">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>DENIMUT</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#prototype">Prototype</a>
+            <a href="#principles" aria-current="page">Acoustic principles</a>
+            <a href="process.html">Methods &amp; test plan</a>
+            <a href="recommendations.html">Recommendations</a>
+        </nav>
+    </div>
     <header class="prototype-header">
-        <a class="back-link" href="index.html">← Back to the study</a>
-        <p class="eyebrow">Interactive prototype · Dimensions in millimetres</p>
-        <h1>Acoustic enclosure</h1>
-        <p class="prototype-intro">Explore the layered plywood enclosure. Drag to rotate, scroll to zoom, and hover over a component to see its dimensions.</p>
-        <a class="process-page-link" href="process.html">Watch the build &amp; test walkthrough <span aria-hidden="true">→</span></a>
+        <p class="eyebrow">Interactive model · Denimut</p>
+        <h1>A layered approach to sound</h1>
+        <p class="prototype-intro">Explore the enclosure, its stacked baffle boxes, and the acoustic principles behind the design. Drag to rotate and hover to inspect the model.</p>
     </header>
 
     <main class="prototype-main">
@@ -31,7 +42,7 @@
                 <div class="model-toolbar">
                     <span class="model-hint">Drag to orbit · Scroll to zoom · Hover to inspect</span>
                     <div class="toolbar-actions">
-                        <button class="journey-button" id="play-sound-journey" type="button">Play mechanism animation</button>
+                        <button class="journey-button" id="play-sound-journey" type="button">Play sound journey</button>
                         <button class="reset-button" id="restore-enclosure" type="button" hidden>Show full enclosure</button>
                         <button class="reset-button" id="reset-view" type="button">Reset view</button>
                     </div>
@@ -45,54 +56,55 @@
                 </div>
                 <div class="sound-journey" aria-live="polite">
                     <strong id="sound-stage-title">Mechanism · Ready</strong>
-                    <p id="sound-stage-description">Play the animation to open the front and roof in a cutaway view and follow machine noise outward through the inner plywood, denim layer, and outer shell.</p>
+                    <p id="sound-stage-description">Play the animation to open a cutaway view and follow sound through the enclosure layers.</p>
                 </div>
                 <div class="model-caption">
-                    <span><i class="legend-swatch legend-plywood"></i>Plywood</span>
+                    <span><i class="legend-swatch legend-plywood"></i>Wood shell</span>
                     <span><i class="legend-swatch legend-denim"></i>Denim fiber</span>
-                    <span><i class="legend-swatch legend-mat"></i>Rubber mat</span>
-                    <span>The front and roof remain open in cutaway view after playback; select Show full enclosure to restore them.</span>
+                    <span><i class="legend-swatch legend-mat"></i>Isolation mat</span>
+                    <span><i class="legend-swatch legend-ventilation"></i>Airflow path</span>
+                    <span>The cutaway remains open after playback; select Show full enclosure to restore it.</span>
                 </div>
             </div>
 
             <aside class="model-details">
                 <div class="detail-heading">
                     <p class="eyebrow">Component details</p>
-                    <h2 id="detail-title">Outer plywood shell</h2>
+                    <h2 id="detail-title">Layered enclosure</h2>
                 </div>
-                <p id="detail-description" class="detail-description">Five 2 mm plywood panels form the outer enclosure. Hover over any model component to inspect its panel dimensions.</p>
+                <p id="detail-description" class="detail-description">Hover over a model component to learn how it contributes to the enclosure.</p>
                 <div class="dimension-block">
-                    <h3>Panel dimensions</h3>
+                    <h3>Model components</h3>
                     <ul id="dimension-list" class="dimension-list">
-                        <li><span>Roof</span><strong>275 × 137.5 × 2 mm</strong></li>
-                        <li><span>Long walls (×2)</span><strong>275 × 112.5 × 2 mm</strong></li>
-                        <li><span>Short walls (×2)</span><strong>137.5 × 112.5 × 2 mm</strong></li>
+                        <li><span>Outer barrier</span><strong>Wood shell</strong></li>
+                        <li><span>Absorbing layer</span><strong>Denim fiber</strong></li>
+                        <li><span>Air exchange</span><strong>Stacked baffles</strong></li>
                     </ul>
                 </div>
                 <div class="layer-controls">
                     <h3>Show / hide layers</h3>
-                    <button class="layer-toggle is-active" type="button" data-layer="outer" aria-pressed="true"><i class="layer-dot dot-outer"></i>Outer plywood</button>
-                    <button class="layer-toggle is-active" type="button" data-layer="denim" aria-pressed="true"><i class="layer-dot dot-denim"></i>Denim insulation</button>
-                    <button class="layer-toggle is-active" type="button" data-layer="inner" aria-pressed="true"><i class="layer-dot dot-inner"></i>Inner plywood</button>
-                    <button class="layer-toggle is-active" type="button" data-layer="machine" aria-pressed="true"><i class="layer-dot dot-machine"></i>Machine + rubber mat</button>
+                    <button class="layer-toggle is-active" type="button" data-layer="outer" aria-pressed="true"><i class="layer-dot dot-outer"></i>Outer shell</button>
+                    <button class="layer-toggle is-active" type="button" data-layer="denim" aria-pressed="true"><i class="layer-dot dot-denim"></i>Denim layer</button>
+                    <button class="layer-toggle is-active" type="button" data-layer="inner" aria-pressed="true"><i class="layer-dot dot-inner"></i>Inner shell</button>
+                    <button class="layer-toggle is-active" type="button" data-layer="machine" aria-pressed="true"><i class="layer-dot dot-machine"></i>Machine + isolation mat</button>
+                    <button class="layer-toggle is-active" type="button" data-layer="ventilation" aria-pressed="true"><i class="layer-dot dot-ventilation"></i>Stacked baffles + airflow</button>
                 </div>
-                <p class="model-note">The poster specifies a 12 mm denim-fiber layer and a 5 mm rubber mat. The mechanism animation is qualitative, not a measured acoustic simulation. The base is not dimensioned in the source, so no base panel is shown.</p>
+                <p class="model-note">The model is illustrative. Test the ventilation path and acoustic performance in the finished build.</p>
             </aside>
         </section>
 
-        <section class="concepts-section" aria-labelledby="concepts-heading">
+        <section class="concepts-section" id="principles" aria-labelledby="concepts-heading">
             <div class="concepts-heading">
                 <p class="eyebrow">Interactive science guide</p>
-                <h2 id="concepts-heading">Five concepts behind the enclosure</h2>
-                <p>Select a tab to see how each acoustic idea works and where it appears in the prototype.</p>
+                <h2 id="concepts-heading">Four acoustic principles in the design</h2>
+                <p>Four complementary ways to understand how sound interacts with barriers, porous materials, and vibration control.</p>
             </div>
             <div class="concept-card">
                 <div class="concept-tabs" role="tablist" aria-label="Acoustic science concepts">
                     <button class="concept-tab" id="tab-impedance" type="button" role="tab" aria-selected="true" aria-controls="panel-impedance" tabindex="0">Impedance mismatch</button>
-                    <button class="concept-tab" id="tab-mass-law" type="button" role="tab" aria-selected="false" aria-controls="panel-mass-law" tabindex="-1">Mass law</button>
-                    <button class="concept-tab" id="tab-absorption" type="button" role="tab" aria-selected="false" aria-controls="panel-absorption" tabindex="-1">Denim absorption</button>
-                    <button class="concept-tab" id="tab-decibels" type="button" role="tab" aria-selected="false" aria-controls="panel-decibels" tabindex="-1">RMS pressure & dB</button>
-                    <button class="concept-tab" id="tab-ventilation" type="button" role="tab" aria-selected="false" aria-controls="panel-ventilation" tabindex="-1">Ventilation</button>
+                    <button class="concept-tab" id="tab-transmission" type="button" role="tab" aria-selected="false" aria-controls="panel-transmission" tabindex="-1">Transmission loss</button>
+                    <button class="concept-tab" id="tab-absorption" type="button" role="tab" aria-selected="false" aria-controls="panel-absorption" tabindex="-1">Absorption coefficient</button>
+                    <button class="concept-tab" id="tab-dissipation" type="button" role="tab" aria-selected="false" aria-controls="panel-dissipation" tabindex="-1">Energy dissipation</button>
                 </div>
 
                 <section class="concept-panel" id="panel-impedance" role="tabpanel" aria-labelledby="tab-impedance">
@@ -110,20 +122,20 @@
                     <div class="concept-copy">
                         <p class="eyebrow">Concept 01</p>
                         <h3>Acoustic impedance mismatch</h3>
-                        <p>Acoustic impedance describes how strongly a medium resists sound-driven motion. At a boundary between air and plywood, their impedances differ, so the sound energy is divided: some reflects and some enters the panel.</p>
+                        <p>Acoustic impedance describes the relationship between sound pressure and particle velocity: <em>Z = ρc</em>. At the air–plywood boundary, the large impedance difference reflects much of the incident wave while some energy enters the panel.</p>
                         <h4>How it works</h4>
-                        <p>A larger impedance contrast generally creates stronger reflection. The transmitted part makes the panel vibrate; some energy may then pass through or be dissipated.</p>
-                        <p class="concept-connection"><strong>In this enclosure:</strong> the inner plywood is the first barrier machine noise encounters. Sound that passes it crosses the denim-filled cavity before reaching the outer leaf.</p>
+                        <p>At a boundary between air and a solid panel, the acoustic properties change sharply. Some incident sound is reflected while some energy enters the panel and may excite vibration.</p>
+                        <p class="concept-connection"><strong>In this enclosure:</strong> the layered wall creates successive boundaries between air, the inner shell, the denim-filled cavity, and the outer shell.</p>
                         <div class="formula-box">
                             <span class="formula-label">Key formulas</span>
-                            <p class="equation"><code>Z = ρc</code><code>r = (Z₂ − Z₁) / (Z₂ + Z₁)</code><code>R = |r|²</code></p>
-                            <p class="formula-note">Z is characteristic impedance (density ρ × sound speed c); r is the pressure reflection coefficient; R is the reflected energy fraction.</p>
-                            <p class="formula-caveat">The reflection formula assumes a plane wave at normal incidence and ideal, real impedances.</p>
+                            <p class="equation"><code>Z = ρc</code><code>r = (Z₂ − Z₁) / (Z₂ + Z₁)</code></p>
+                            <p class="formula-note">Z is acoustic impedance in rayls; ρ is density and c is the speed of sound. r is the pressure-amplitude reflection coefficient.</p>
+                            <p class="formula-caveat">This ideal boundary calculation is not a measured whole-enclosure reduction; real panel behavior depends on frequency, mounting, and losses.</p>
                         </div>
                     </div>
                 </section>
 
-                <section class="concept-panel" id="panel-mass-law" role="tabpanel" aria-labelledby="tab-mass-law" hidden>
+                <section class="concept-panel" id="panel-transmission" role="tabpanel" aria-labelledby="tab-transmission" hidden>
                     <div class="concept-art art-mass" aria-hidden="true">
                         <span class="art-caption">A heavier panel moves less</span>
                         <span class="art-label mass-before">INCOMING SOUND</span>
@@ -135,16 +147,16 @@
                     </div>
                     <div class="concept-copy">
                         <p class="eyebrow">Concept 02</p>
-                        <h3>Transmission loss &amp; mass law</h3>
-                        <p>Transmission loss (TL) compares sound arriving at a barrier with sound transmitted through it. In the mass-controlled range, a heavier panel usually vibrates less and blocks more sound; increasing frequency also tends to increase TL.</p>
+                        <h3>Sound transmission loss</h3>
+                        <p>Sound transmission loss (STL) quantifies the sound power prevented from passing through an acoustic barrier. It is the logarithmic ratio of incident sound power to transmitted sound power.</p>
                         <h4>How it works</h4>
-                        <p>Sound pressure pushes on the panel. More mass means greater inertia, so the same changing pressure produces less motion. Real panels also depend on stiffness, resonance, mounting, and frequency, so the mass law is an approximation.</p>
-                        <p class="concept-connection"><strong>In this enclosure:</strong> the poster uses separate inner and outer plywood leaves with a fiber-filled space between them.</p>
+                        <p>Higher STL means less sound power reaches the other side. The enclosure's layered walls act as barriers; openings and ventilation paths can let sound bypass them and should be included in testing.</p>
+                        <p class="concept-connection"><strong>Reported project result:</strong> the sound level decreased from 120 dB to 68 dB, a reduction of 52 ± 0.5 dB.</p>
                         <div class="formula-box">
                             <span class="formula-label">Key formulas</span>
-                            <p class="equation"><code>TL = 10 log₁₀(Wᵢ / Wₜ)</code><code>TL ≈ 20 log₁₀(m′f) − 47 dB</code></p>
-                            <p class="formula-note">Wᵢ and Wₜ are incident and transmitted sound power; m′ is panel mass per area (kg/m²); f is frequency (Hz).</p>
-                            <p class="formula-caveat">The mass-law estimate is approximate for a large single panel in its mass-controlled range; it does not predict this double-leaf prototype without material and test data.</p>
+                            <p class="equation"><code>STL = 10 log₁₀(Wᵢ / Wₜ)</code><code>ΔL = 120 − 68 = 52 dB</code></p>
+                            <p class="formula-note">Wᵢ and Wₜ are incident and transmitted sound power. The reported ±0.5 dB is the project's uncertainty for the measured level reduction.</p>
+                            <p class="formula-caveat">The reported level difference is presented as the project's measured result; a standardized STL value requires controlled sound-power or sound-pressure testing.</p>
                         </div>
                     </div>
                 </section>
@@ -162,85 +174,53 @@
                     </div>
                     <div class="concept-copy">
                         <p class="eyebrow">Concept 03</p>
-                        <h3>Porous absorption in denim</h3>
-                        <p>An absorber reduces reflected sound by allowing air motion into its pores. As air oscillates through narrow fiber gaps, viscous friction and heat exchange dissipate some acoustic energy.</p>
+                        <h3>Sound absorption coefficient</h3>
+                        <p>The absorption coefficient, α, is the fraction of incident sound energy absorbed by the material. Air motion through porous denim fibers creates viscous friction and thermal exchange, converting part of the acoustic energy to heat.</p>
                         <h4>How it works</h4>
-                        <p>The absorption coefficient, α, is the fraction of incident sound energy absorbed by a surface at a given frequency. It ranges from 0 (none absorbed) to 1 (all absorbed); it is not the same as blocking sound transmission.</p>
-                        <p class="concept-connection"><strong>In this enclosure:</strong> the poster specifies a 12 mm denim-fiber layer between the plywood leaves.</p>
+                        <p>α depends on frequency, material thickness, density, and how the material is installed. It is not a single fixed property across all conditions.</p>
+                        <p class="concept-connection"><strong>In this enclosure:</strong> the porous denim layer is intended to absorb sound within the cavity between the solid wall layers.</p>
                         <div class="formula-box">
                             <span class="formula-label">Key formulas</span>
-                            <p class="equation"><code>α(f) = E<sub>abs</sub>(f) / E<sub>inc</sub>(f)</code><code>α = 1 − R − T</code></p>
-                            <p class="formula-note">E<sub>abs</sub>, E<sub>inc</sub> are absorbed and incident energy; R and T are reflected and transmitted energy fractions. For an opaque sample, T ≈ 0, so α ≈ 1 − R.</p>
-                            <p class="formula-caveat">Absorption depends on frequency and how the material is mounted.</p>
+                            <p class="equation"><code>α = Eₐᵦₛ / Eᵢₙ꜀</code><code>α = 1 − R − T</code></p>
+                            <p class="formula-note">Eabs and Einc are absorbed and incident energy; R and T are reflected and transmitted energy fractions.</p>
+                            <p class="formula-caveat">Absorption depends on frequency, sample, and mounting; it should be measured for the actual build.</p>
                         </div>
                     </div>
                 </section>
 
-                <section class="concept-panel" id="panel-decibels" role="tabpanel" aria-labelledby="tab-decibels" hidden>
-                    <div class="concept-art art-decibels" aria-hidden="true">
-                        <span class="art-caption">The decibel scale is logarithmic</span>
-                        <span class="db-reading db-before"><strong>127 dB</strong><i></i></span>
-                        <span class="db-reading db-after"><strong>60 dB</strong><i></i></span>
-                        <span class="db-axis"><i>0 dB</i><i>130 dB</i></span>
-                        <span class="db-note">reported at 3150 Hz</span>
+                <section class="concept-panel" id="panel-dissipation" role="tabpanel" aria-labelledby="tab-dissipation" hidden>
+                    <div class="concept-art art-mass" aria-hidden="true">
+                        <span class="art-caption">Sound and vibration energy becomes heat</span>
+                        <span class="art-label mass-before">INCIDENT ENERGY</span>
+                        <span class="art-label mass-after">REMAINDER</span>
+                        <span class="mass-wave mass-wave-large"></span>
+                        <span class="mass-wall"><i></i><i></i><i></i></span>
+                        <span class="mass-wave mass-wave-small"></span>
+                        <span class="mass-note">energy dissipated</span>
                     </div>
                     <div class="concept-copy">
                         <p class="eyebrow">Concept 04</p>
-                        <h3>RMS sound pressure &amp; decibels</h3>
-                        <p>Sound pressure fluctuates rapidly, so measurements use its root-mean-square (RMS) value. Sound pressure level is logarithmic: Lp = 20 log₁₀(p<sub>RMS</sub> / p₀), where p₀ is the reference pressure in air.</p>
+                        <h3>Sound energy dissipation</h3>
+                        <p>Dissipation is the irreversible conversion of acoustic energy into other forms. Viscous friction in air and fibers, thermal exchange, and material damping all reduce the energy that remains as sound or vibration.</p>
                         <h4>How it works</h4>
-                        <p>A 10 dB decrease means one-tenth the sound intensity; a 20 dB decrease means one-tenth the RMS pressure. Decibels cannot be interpreted as a simple linear percentage.</p>
-                        <p class="concept-connection"><strong>Poster result:</strong> 127 dB to 60 dB at 3150 Hz is a 67 dB reduction—about 1/2,240 of the original RMS pressure, if measured on the same basis.</p>
+                        <p>Friction and material damping convert part of the acoustic or vibration energy into heat. This reduces the energy that remains as sound or motion.</p>
+                        <p class="concept-connection"><strong>In this enclosure:</strong> denim fibers dissipate sound energy in the wall cavity, while the rubber mat targets structure-borne vibration.</p>
                         <div class="formula-box">
                             <span class="formula-label">Key formulas</span>
-                            <p class="equation"><code>L<sub>p</sub> = 20 log₁₀(p<sub>RMS</sub> / p₀)</code><code>ΔL<sub>p</sub> = 20 log₁₀(p₂ / p₁)</code></p>
-                            <p class="formula-note">p₀ = 20 μPa in air. For the reported −67 dB change, p₂/p₁ = 10<sup>−67/20</sup> ≈ 0.000447 (about 1/2,240).</p>
-                            <p class="formula-caveat">The pressure ratio assumes comparable measurement conditions and weighting.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="concept-panel" id="panel-ventilation" role="tabpanel" aria-labelledby="tab-ventilation" hidden>
-                    <div class="concept-art art-ventilation" aria-hidden="true">
-                        <span class="art-caption">Air can pass; sound can leak around barriers</span>
-                        <span class="vent-box">
-                            <i class="vent-baffle baffle-one"></i>
-                            <i class="vent-baffle baffle-two"></i>
-                            <i class="vent-pulse"></i>
-                            <i class="vent-pulse vent-pulse-two"></i>
-                        </span>
-                        <span class="art-label vent-inlet">INLET</span>
-                        <span class="art-label vent-outlet">OUTLET</span>
-                    </div>
-                    <div class="concept-copy">
-                        <p class="eyebrow">Concept 05</p>
-                        <h3>Ventilation &amp; acoustic leakage</h3>
-                        <p>An opening can bypass the solid wall: air flows through it, and sound can too. Even a well-insulated enclosure may lose performance if openings provide a direct path from source to outside.</p>
-                        <h4>How it works</h4>
-                        <p>Baffles preserve airflow while making the sound path longer and less direct. Repeated reflections and absorptive lining can reduce energy along that path, but the openings still need careful design.</p>
-                        <p class="concept-connection"><strong>In this project:</strong> the poster includes two baffle boxes with 7 mm-radius inlet and outlet holes. Their exact placement is not dimensioned in the source poster.</p>
-                        <div class="formula-box">
-                            <span class="formula-label">Key formulas</span>
-                            <p class="equation"><code>A = πr²</code><code>Q = Av</code></p>
-                            <p class="formula-note">A is opening area; for the poster’s r = 7 mm hole, A ≈ 154 mm² per opening. Q is airflow volume per second and v is mean air speed.</p>
-                            <p class="formula-caveat">These estimate opening area and airflow, not sound leakage; acoustic loss through a baffle depends on its geometry, frequency, and lining.</p>
+                            <p class="equation"><code>E<sub>d</sub> = E<sub>i</sub> − E<sub>r</sub> − E<sub>t</sub></code><code>η = (1 − τ) × 100%</code></p>
+                            <p class="formula-note">Ed is dissipated energy; Ei, Er, and Et are incident, reflected, and transmitted energy. For vibration, τ = At/Ai.</p>
+                            <p class="formula-caveat">The amount dissipated depends on the materials, their connections, and the test conditions.</p>
                         </div>
                     </div>
                 </section>
             </div>
         </section>
 
-        <section class="specification-card">
-            <div>
-                <p class="eyebrow">Poster specifications</p>
-                <h2>Double-leaf enclosure</h2>
-            </div>
-            <div class="specification-copy">
-                <p>The outer shell dimensions are 275 × 137.5 × 112.5 mm. The inner shell dimensions are 250 × 112.5 × 87.5 mm. The shells are modeled as separate nested assemblies, with the 12 mm denim layer shown between them.</p>
-                <p>The poster also specifies two baffle boxes with 7 mm-radius inlet and outlet holes. Their assembled placement is not defined by the supplied dimensions, so they are not positioned in this shell model.</p>
-            </div>
-        </section>
     </main>
+    <footer class="site-footer">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span>DENIMUT</span></a>
+        <a href="recommendations.html">See the recommendations <span aria-hidden="true">→</span></a>
+    </footer>
 
     <script>
         const conceptTabs = Array.from(document.querySelectorAll('[role="tab"]'));

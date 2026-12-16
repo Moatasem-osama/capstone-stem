@@ -7,7 +7,7 @@
   color: white;
   background:
     radial-gradient(circle at 88% 25%, rgba(212, 168, 58, 0.18), transparent 19rem),
-    linear-gradient(120deg, #154936, #1f6b4f);
+    linear-gradient(120deg, #17364b, #355f77);
 }
 
 .back-link {
@@ -227,6 +227,10 @@
   background: #353a3a;
 }
 
+.legend-ventilation {
+  background: var(--gold);
+}
+
 .model-details {
   padding: 24px;
 }
@@ -341,6 +345,10 @@
 
 .layer-toggle.is-active .dot-machine {
   background: #414b48;
+}
+
+.layer-toggle.is-active .dot-ventilation {
+  background: var(--gold);
 }
 
 .model-note {
@@ -762,13 +770,13 @@
 
 .db-before i {
   width: 97.7%;
-  background: linear-gradient(90deg, #d4a83a, #b9503e);
+  background: linear-gradient(90deg, #d5a348, #b77942);
   animation: level-glow 1.8s ease-in-out infinite alternate;
 }
 
 .db-after i {
   width: 46.2%;
-  background: linear-gradient(90deg, #6085a0, #1f6b4f);
+  background: linear-gradient(90deg, #6085a0, #1c4058);
   animation: level-glow 1.8s ease-in-out infinite alternate-reverse;
 }
 
@@ -1050,6 +1058,11 @@
   .model-viewport {
     height: 54vh;
     min-height: 310px;
+  }
+
+  .home-model-viewport {
+    height: 48vh;
+    min-height: 300px;
   }
 
   .model-toolbar {
